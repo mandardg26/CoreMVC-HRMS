@@ -1,0 +1,18 @@
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Build files
+bin/
+obj/
+
+# VS Code
+.vscode/
+
+# Development configuration
+appsettings.Development.json
+
+# Temporary files
+*.log
