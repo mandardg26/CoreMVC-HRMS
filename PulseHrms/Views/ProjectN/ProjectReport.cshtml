@@ -1,0 +1,448 @@
+﻿<!-- Breadcrumb -->
+<div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">
+    <div class="my-auto mb-2">
+        <h2 class="mb-1">Project Report</h2>
+        <nav>
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="index.html"><i class="ti ti-smart-home"></i></a>
+                </li>
+                <li class="breadcrumb-item">
+                    HR
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Project Report</li>
+            </ol>
+        </nav>
+    </div>
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
+        <div class="mb-2">
+            <div class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
+                    <i class="ti ti-file-export me-1"></i>Export
+                </a>
+                <ul class="dropdown-menu  dropdown-menu-end p-3">
+                    <li>
+                        <a asp-action="ExportToPDF" asp-controller="ProjectN" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+                    </li>
+                    <li>
+                        <a asp-action="ExportToExcel" asp-controller="ProjectN" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="head-icons ms-2">
+            <a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
+                <i class="ti ti-chevrons-up"></i>
+            </a>
+        </div>
+    </div>
+</div>
+<!-- /Breadcrumb -->
+
+<div class="row">
+
+    <!-- Total Exponses -->
+    <div class="col-lg-6 col-md-6 d-flex">
+        <div class="row flex-fill">
+            <div class="col-lg-6 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-body ">
+                        <div>
+                            <div class="mb-2">
+                                <span class="fs-14 fw-normal text-truncate mb-1">Total Projects</span>
+                                <h5>@ViewBag.TotalProjects</h5>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="@ViewBag.TotalProjects" aria-valuemin="0" aria-valuemax="100" style="width: 100%;height: 5px;">
+                                <div class="progress-bar bg-pink" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-body ">
+                        <div>
+                            <div class="mb-2">
+                                <span class="fs-14 fw-normal text-truncate mb-1">Active Projects</span>
+                                <h5>@ViewBag.CompletedProjects</h5>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="@ViewBag.CompletedProjects" aria-valuemin="0" aria-valuemax="100" style="width: 100%;height: 5px;">
+                                <div class="progress-bar bg-success" style="width: @ViewBag.CompletedProjects%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-body ">
+                        <div>
+                            <div class="mb-2">
+                                <span class="fs-14 fw-normal text-truncate mb-1">Inactive Projects</span>
+                                <h5>@ViewBag.OverdueProjects</h5>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="@ViewBag.OverduePercentage" aria-valuemin="0" aria-valuemax="100" style="width: 100%;height: 5px;">
+                                <div class="progress-bar bg-danger" style="width: @ViewBag.OverduePercentage%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-body ">
+                        <div>
+                            <div class="mb-2">
+                                <span class="fs-14 fw-normal text-truncate mb-1">Completed Task</span>
+                                <h5>@ViewBag.OnHoldProjects</h5>
+                            </div>
+                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="@ViewBag.OnHoldPercentage" aria-valuemin="0" aria-valuemax="100" style="width: 100%;height: 5px;">
+                                <div class="progress-bar bg-purple" style="width: @ViewBag.OnHoldPercentage%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- /Total Exponses -->
+    <!-- Total Exponses -->
+    <div class="col-lg-6 col-md-6 d-flex">
+        <div class="card flex-fill">
+            <div class="card-header border-0">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div class="d-flex align-items-center ">
+                        <span class="me-2"><i class="ti ti-chart-pie text-danger"></i></span>
+                        <h5>Projects By Tasks</h5>
+                    </div>
+                    <div class="dropdown">
+                        <a href="javascript:void(0);"
+                           class=" btn btn-sm fs-12 btn-white d-inline-flex align-items-center"
+                           data-bs-toggle="dropdown">
+                            Project Data
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="row align-items-center">
+                    <div class="col-md-6 d-flex justify-content-center">
+                        <div>
+                            <canvas id="pieChart" width="200" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row gy-4">
+                            <div class="col-md-6">
+                                <p class="fs-16 project-report-badge-blue fw-normal mb-0 text-gray-5">Overdue</p>
+                                <p class="fs-20 fw-bold text-dark ">@ViewBag.OverduePercentage%</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="fs-16 project-report-badge-purple mb-0  fw-normal text-gray-5">OnHold</p>
+                                <p class="fs-20 fw-bold text-dark ">@ViewBag.OnHoldPercentage%</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="fs-16 project-report-badge-warning  mb-0 fw-normal text-gray-5">Active</p>
+                                <p class="fs-20 fw-bold text-dark ">@ViewBag.ActivePercentage%</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="fs-16 project-report-badge-success  mb-0 fw-normal text-gray-5">Completed</p>
+                                <p class="fs-20 fw-bold text-dark ">@ViewBag.CompletedProjects%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- /Total Exponses -->
+
+
+</div>
+
+<div class="card">
+    <div class="card-header d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+        <h5>Project List</h5>
+        <div class="d-flex my-xl-auto right-content align-items-center flex-wrap row-gap-3">
+            @* <div class="me-3">
+                <div class="input-icon-end position-relative">
+                    <input type="text" class="form-control date-range bookingrange"
+                    placeholder="dd/mm/yyyy - dd/mm/yyyy">
+                    <span class="input-icon-addon">
+                        <i class="ti ti-chevron-down"></i>
+                    </span>
+                </div>
+            </div> *@
+            <div class="dropdown me-3">
+                <a href="javascript:void(0);"
+                   class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+                   data-bs-toggle="dropdown" id="priorityDropdown">
+                    Select Priority
+                </a>
+                <ul class="dropdown-menu  dropdown-menu-end p-3">
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Low</a>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Medium</a>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">High</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="dropdown me-3">
+                <a href="javascript:void(0);"
+                   class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+                   data-bs-toggle="dropdown" id="statusDropdown">
+                    Select Status
+                </a>
+                <ul class="dropdown-menu  dropdown-menu-end p-3">
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Active</a>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Inactive</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="dropdown">
+                <a href="javascript:void(0);"
+                   class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+                   data-bs-toggle="dropdown" id="sortDropdown">
+                    Sort By :
+                </a>
+                <ul class="dropdown-menu  dropdown-menu-end p-3">
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Ascending</a>
+                    </li>
+                    <li>
+                        <a href="#" class="dropdown-item rounded-1">Desending</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="custom-datatable-filter table-responsive">
+            <table class="table" id="ProjectTable">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="no-sort">
+                        </th>
+                        <th>Project ID</th>
+                        <th>Project Name</th>
+                        <th>Leader</th>
+                        <th>Members</th>
+                        <th>Deadline</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="form-check form-check-md">
+                                    <input class="form-check-input" type="checkbox" id="select-all">
+                                </div>
+                            </td>
+                            <td>@p.ProjectId</td>
+                            <td>@p.ProjectName</td>
+                            @*   <td>
+                                <div class="d-flex align-items-center">
+                                        <img src="/@p.ProfilePicture" alt="Profile" class="rounded-circle" width="40" height="40" />
+
+                                    <div class="ms-2">
+                                        <strong>@p.ManagerName</strong>
+                                        <div class="text-muted">@(user != null ? user.Departments.Name : "No Department")</div>
+                                    </div>
+                                </div>
+                            </td> *@
+
+                            <td>@p.ManagerName</td>
+                            <td>@p.Members</td>
+                            <td>@p.EndDate.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (p.Priority == "High")
+                                {
+                                    <span class="badge badge-danger-transparent">
+                                        <i class="ti ti-point-filled me-1"></i>High
+                                    </span>
+                                }
+                                else if (p.Priority == "Medium")
+                                {
+                                    <span class="badge badge-warning-transparent">
+                                        <i class="ti ti-point-filled me-1"></i>Medium
+                                    </span>
+                                }
+                                else if (p.Priority == "Low")
+                                {
+                                    <span class="badge badge-success-transparent">
+                                        <i class="ti ti-point-filled me-1"></i>Low
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                @if (p.Status == "Active")
+                                {
+                                    <span class="badge badge-success d-inline-flex align-items-center badge-xs">
+                                        <i class="ti ti-point-filled me-1"></i>Active
+                                    </span>
+                                }
+                                @* else if (p.Status == "Active")
+                                {
+                                    <span class="badge badge-info d-inline-flex align-items-center badge-xs">
+                                        <i class="ti ti-point-filled me-1"></i>Active
+                                    </span>
+                                } *@
+                                else if (p.Status == "Inactive")
+                                {
+                                    <span class="badge badge-danger-inline-flex align-items-center badge-xs">
+                                        <i class="ti ti-point-filled me-1"></i>Inactive
+                                    </span>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
+    <p class="mb-0">2014 - 2025 &copy; SmartHR.</p>
+    <p>Designed &amp; Developed By <a href="javascript:void(0);" class="text-primary">Dreams</a></p>
+</div>
+
+@section Scripts {
+    <!-- DataTables JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+            $(document).ready(function () {
+            $('.datatable').DataTable(); // Ensure class matches table
+        });
+
+        var taskData = @Html.Raw(string.IsNullOrEmpty(ViewBag.JsonData as string) ? "[]" : ViewBag.JsonData); // Get dynamic data from the controller
+
+        // Extracting labels and counts
+        var labels = taskData.map(function(item) { return item.Status; });
+        var counts = taskData.map(function(item) { return item.Count; });
+
+        // Pie Chart configuration
+        var ctx = document.getElementById('pieChart').getContext('2d');
+        var pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Task Status Distribution',
+                    data: counts,
+                    backgroundColor: ['#FF9800', '#4CAF50', '#ff6384', '#9C27B0', '#2196F3'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display:false,
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                return tooltipItem.label + ': ' + tooltipItem.raw + ' tasks';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <script>
+
+                function filterTable() {
+            let searchText = document.getElementById("searchInput").value.toLowerCase();
+            let selectedStatus = document.getElementById("statusDropdown").getAttribute("data-selected-status") || "All";
+            let table = document.getElementById("ProjectTable");
+            let rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                let row = rows[i];
+                let cells = row.getElementsByTagName("td");
+                let rowMatches = false;
+                let statusCell = cells[2];
+
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].textContent.toLowerCase().includes(searchText)) {
+                        rowMatches = true;
+                        break;
+                    }
+                }
+
+
+                if (selectedStatus && selectedStatus !== "All") {
+                    if (!statusCell || statusCell.textContent.trim() !== selectedStatus) {
+                        rowMatches = false;
+                    }
+                }
+
+                row.style.display = rowMatches ? "" : "none";
+            }
+        }
+
+            function sortTable() {
+            const sortValue = document.getElementById("sortDropdown").value;
+            const table = document.getElementById("ProjectTable");
+            const rows = Array.from(table.getElementsByTagName("tr")).slice(1);
+
+
+            rows.sort((rowA, rowB) => {
+                const cellA = rowA.getElementsByTagName("td")[1].textContent;
+                const cellB = rowB.getElementsByTagName("td")[1].textContent;
+
+                switch (sortValue) {
+                    case "asc":
+                        return cellA.localeCompare(cellB);
+                    case "desc":
+                        return cellB.localeCompare(cellA);
+                    default:
+                        return 0;
+                }
+            });
+
+
+            rows.forEach(row => table.appendChild(row));
+        }
+    </script>
+
+
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTables
+        $('#ProjectTable').DataTable({
+                "paging": true,    // Enable pagination
+                "searching": true, // Enable search functionality
+                "ordering": true,  // Enable sorting
+                "info": true,      // Display information
+                "pageLength": 10,   // Default number of rows per page
+            });
+        });
+    </script>
+}
