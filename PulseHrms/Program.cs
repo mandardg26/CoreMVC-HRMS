@@ -1,4 +1,5 @@
 using PulseHrms.Services;
+using PulseHrms.Services.Interface;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,8 @@ builder.Services.AddControllersWithViews();
 
 
 builder.Services.AddScoped<Service>();
+builder.Services.AddScoped<IAdminDocName, AdminDocNameService>();
+builder.Services.AddScoped<IEmployeeDocName, EmployeeDocNameService>();
 
 // Configure Session
 builder.Services.AddDistributedMemoryCache();

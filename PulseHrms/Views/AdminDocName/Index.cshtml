@@ -1,0 +1,71 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Add Admin Document Name";
+}
+
+
+    
+        <h2>Add Admin Document Name</h2>
+       <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Admin" asp-action="Dashboard">
+                    <i class="ti ti-home"></i>
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                Admin
+                </li>
+            <li class="breadcrumb-item active">
+                Add Admin Document Name
+            </li>
+
+        </ol>
+
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5>Add Admin Document Name</h5>
+            </div>
+            <div class="card-body">
+            @if(TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+            
+            @if(TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["Error"]
+                </div>
+            }
+
+            @if(ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error;
+                </div>
+            }
+
+            <form asp-controller="AdminDocName" asp-action="AddAdminDocName" method="post">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="DocName" class="form-label">Document Name</label>
+                            <input type="text" id="DocName" name="DocName" class="form-control" placeholder="Enter Document Name"/>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button type="submit" class="btn btn-primary">
+                            Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </nav>

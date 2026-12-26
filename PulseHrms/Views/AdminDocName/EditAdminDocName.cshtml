@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model PulseHrms.Models.AdminDocName;
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Edit Admin Document Name";
+}
+
+<h2>Edit Admin Documet Name</h2>
+<div class="card mt-5">
+    <div class="card-header">
+        <h5>Edit Admin Document Name</h5>
+    </div>
+
+    <div class="card-body">
+        @if(TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if(TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+        <form asp-controller="AdminDocName"
+        asp-action="EditAdminDocName" method="post">
+        <input type="hidden" name="Id" value="@Model.Id"/>
+
+        <div class="row">
+
+            <div class="col-md-4"></div>
+            <label class="form-label">Document Name</label>
+            <input type="text"
+                name="DocName"
+                class="form-control"
+                value="@Model.DocName"/>
+        </div>
+
+        <div class="mt-5">
+            <button type="submit" class="btn btn-primary">
+                Update
+            </button>
+        </div>
+   
+        </form>
+    </div>
+   
+</div>
+

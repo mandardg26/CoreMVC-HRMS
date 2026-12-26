@@ -1,0 +1,69 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model PulseHrms.Models.EmployeeDocName;
+@{
+
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Edit Employee Document Name ";
+}
+<h2>Edit Employee Document Name</h2>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Admin" asp-action="dashboard">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">Admin</li>
+        <li class="breadcrumb-item active">Edit Employee Document Name</li>
+    </ol>
+
+</nav>
+
+<div class="card mt-5">
+    <div class="card-header">
+        <h5>Edit Employee Document Name</h5>
+    </div>
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Error"]
+            </div>
+        }
+        @if(ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="EmployeeDocName" asp-action="EditEmployeeDocName" method="post">
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="form-label">Document Name</label>
+                    <input type="text" name="DocName" class="form-control" value="@Model.DocName"/>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">
+                    Update
+                </button>
+            </div>
+            
+        </form>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Add Employee Document Name";
+}
+
+<h2>Add Employee Document Name</h2>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Admin" asp-action="Dashboard">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">
+            Admin
+            </li>
+        <li class="breadcrumb-item active">
+            Add Employee Document Name
+            </li>
+    </ol>
+
+</nav>
+
+    <div class="card mt-5">
+        <div class="card-header">
+            <h5>Add Employee Document Name</h5>
+            </div>
+
+        
+        <div class="card-body">
+        @if(TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if(TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+        @if(ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+            <form asp-controller="EmployeeDocName" asp-action="AddEmployeeDocName" method="post">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="DocName" class="form-label">Document Name</label>
+                        <input type="text" name="DocName" id="DocName" class="form-control" placeholder="Enter document name" />
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-primary">
+                        Add
+                    </button>
+                </div>
+
+            </form>
+        </div>
+        </div>
+
+        
+
+
+
+
+

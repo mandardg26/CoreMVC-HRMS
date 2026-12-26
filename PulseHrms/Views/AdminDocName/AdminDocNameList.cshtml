@@ -1,0 +1,117 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model List<PulseHrms.Models.AdminDocName>
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Admin Document Name List";
+   
+}
+<div class="d-flex justify-content-between align-items-center">
+
+
+<h2>Admin Document Name List</h2>
+
+<div>
+    <a asp-controller="AdminDocName"
+    asp-action="Index"
+    class="btn btn-primary">
+
+    <i class="ti ti-circle-plus"></i>
+    Add Document
+</a>
+</div>
+</div>
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Admin" asp-action="Dashboard">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">Admin</li>
+
+        <li class="breadcrumb-item active">
+            Admin Document Name List
+        </li>
+
+    </ol>
+</nav>
+
+
+<div class="card mt-5">
+    <div class="card-header">
+        <h5 mb-0>Admin Document Name List</h5>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class="table"id="docTable">
+            <thead class="table-light">
+                <tr>
+                    <th>Document ID</th>
+                    <th>Document Name</th>
+                    <th>Action</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+              
+                    @foreach(var d in Model)
+                    {
+                      <tr>
+                        <td>@d.Id</td>
+
+                        <td>@d.DocName</td>
+
+                        <td>
+                                
+                            <a asp-controller="AdminDocName"
+                            asp-action="EditAdminDocName"
+                            asp-route-id="@d.Id">
+                                    <i class="ti ti-edit" style="font-size: 20px"></i>
+                            </a>
+                       
+
+                       <form asp-controller="AdminDocName"
+                       asp-action="DeleteAdminDocName"
+                       method="post" class="d-inline"
+                       onsubmit="return confirm('Are you sure you want to delete this document?');">
+                           <input type="hidden" name="id" value="@d.Id"/>
+
+                                        <button type="submit" style="border:none; background:none; padding:0;" title="Delete">
+                               <i class="ti ti-trash" style="font-size: 20px"></i>
+                           </button>
+                       </form>
+                               
+                            </td>
+                        </tr>
+                    }
+                    
+             
+                
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#docTable").DataTable({
+                pageLength : 5,
+                lengthMenu : [5, 10, 25, 50],
+                columnDefs : [
+                    {targets: "_all", className: "text-center"}
+                ],
+                language: {
+                    lengthMenu: "Row Per Page_MENU_Entries"
+                }
+            });
+        });
+    </script>
+}
+
