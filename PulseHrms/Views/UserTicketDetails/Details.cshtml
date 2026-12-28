@@ -1,0 +1,109 @@
+﻿@model List<PulseHrms.Models.EmployeeTicketModel>
+@{
+    ViewData["Title"] = "Ticket Details";
+    Layout = Context.Session.GetString("Manager") != null
+        ? "~/Views/Shared/ManagerLayout.cshtml" : "~/Views/Shared/EmployeeLayout.cshtml";
+
+    int userId = ViewBag.UserId;
+    var history = (List<PulseHrms.Models.TicketHistoryModel>)ViewBag.History;
+    var attachments = (List<PulseHrms.Models.TicketAttachmentModel>)ViewBag.Attachments;
+
+    string Date(DateTime? d, string empty) => d?.ToString("dd-MMM-yyyy hh:mm tt") ?? empty;
+}
+
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <h3>Ticket Details</h3>
+    <div>
+        <a asp-controller="UserTicketDetails" asp-action="ExportExcel" class="btn btn-light border">Export Excel</a>
+        <button type="button" class="btn btn-light border" onclick="window.print()">Export PDF</button>
+        <a asp-controller="UserTicket" asp-action="Index" class="btn btn-primary">My Tickets</a>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No ticket details found.</p>
+}
+
+@foreach (var t in Model)
+{
+    bool assignee = t.AssignedTo == userId;
+    bool sender = t.AssignedBy == userId;
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between">
+            <strong>TKT-@t.TicketId - @t.Subject</strong>
+            <span class="badge bg-secondary">@t.Status</span>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-2"><small>Priority</small><br />@t.Priority</div>
+                <div class="col-md-4 mb-2"><small>Raised By</small><br />@t.AssignedByName</div>
+                <div class="col-md-4 mb-2"><small>Assigned To</small><br />@t.AssignedToName</div>
+                <div class="col-md-4 mb-2"><small>Created</small><br />@Date(t.CreatedAt, "-")</div>
+                <div class="col-md-4 mb-2"><small>Assigned</small><br />@Date(t.AssignedDate, "-")</div>
+                <div class="col-md-4 mb-2"><small>Started</small><br />@Date(t.StartedDate, "Not Started")</div>
+                <div class="col-md-4 mb-2"><small>Resolved</small><br />@Date(t.ResolvedDate, "Not Resolved")</div>
+                <div class="col-md-4 mb-2"><small>Closed</small><br />@Date(t.ClosedDate, "Not Closed")</div>
+            </div>
+
+            <p class="mt-2"><strong>Description:</strong> @t.TicketDescription</p>
+
+            @if (assignee && (t.Status == "Open" || t.Status == "Hold"))
+            {
+                <form asp-controller="UserTicketDetails" asp-action="Change" method="post">
+                    <input type="hidden" name="ticketId" value="@t.TicketId" />
+                    <button name="command" value="Start" class="btn btn-sm btn-primary">Start Work</button>
+                </form>
+            }
+            @if (sender && t.Status == "Resolved")
+            {
+                <form asp-controller="UserTicketDetails" asp-action="Change" method="post">
+                    <input type="hidden" name="ticketId" value="@t.TicketId" />
+                    <button name="command" value="Close" class="btn btn-sm btn-success">Accept and Close</button>
+                    <button name="command" value="Reopen" class="btn btn-sm btn-warning">Reopen Ticket</button>
+                </form>
+            }
+
+            <hr />
+            <h6>Comments &amp; Solution History</h6>
+            @foreach (var h in history.Where(x => x.TicketId == t.TicketId))
+            {
+                <div class="border rounded p-2 mb-2">
+                    <strong>@h.EmployeeName</strong>
+                    <span class="badge bg-info">@h.EntryType</span>
+                    <small class="text-muted">@Date(h.EntryDate, "")</small>
+                    <p class="mb-1">@h.Message</p>
+                    @if (h.EntryType == "Solution")
+                    {
+                        <small>Notes: @h.Notes</small>
+                    }
+                </div>
+            }
+
+            <form asp-controller="UserTicketDetails" asp-action="Comment" method="post" class="mb-3">
+                <input type="hidden" name="ticketId" value="@t.TicketId" />
+                <textarea name="message" class="form-control mb-2" placeholder="Enter your comment" required></textarea>
+                <button class="btn btn-sm btn-secondary">Add Comment</button>
+            </form>
+
+            @if (assignee && t.Status == "In Progress")
+            {
+                <h6>Submit Solution</h6>
+                <form asp-controller="UserTicketDetails" asp-action="Resolve" method="post">
+                    <input type="hidden" name="ticketId" value="@t.TicketId" />
+                    <textarea name="solution" class="form-control mb-2" placeholder="Enter solution" required></textarea>
+                    <textarea name="notes" class="form-control mb-2" placeholder="Resolution notes"></textarea>
+                    <button class="btn btn-sm btn-success">Mark as Resolved</button>
+                </form>
+            }
+
+            <hr />
+            <h6>Attachments</h6>
+            @foreach (var f in attachments.Where(x => x.TicketId == t.TicketId))
+            {
+                <a href="@f.FilePath" target="_blank" class="d-block">@f.FileName</a>
+            }
+        </div>
+    </div>
+}

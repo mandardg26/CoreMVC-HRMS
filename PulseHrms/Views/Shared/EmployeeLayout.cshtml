@@ -1341,7 +1341,8 @@
 								<span class="menu-arrow" style="margin-left: auto;"></span>
 							</a>
 							<ul>
-								<li><a href="UserProfile.aspx">Employee DashBoard</a></li>
+								@* <li><a href="UserProfile.aspx">Employee DashBoard</a></li> *@
+								<li><a asp-controller="Employee" asp-action="EmployeeDash">Employee Dashboard</a></li>
 							</ul>
 						</li>
 
@@ -1354,6 +1355,7 @@
 							</a>
 							<ul>
 								<li><a href="UserProfile.aspx">User Profile</a></li>
+								@* <li><a asp-controller="Employee" asp-action="EmployeeDash">Employee Dashboard</a></li> *@
 
 
 							</ul>
@@ -1406,7 +1408,8 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="UserEvent.aspx">Event</a></li>
+								@* <li><a href="UserEvent.aspx">Event</a></li> *@
+								<li><a asp-controller="Event" asp-action="UserEvent">Event</a></li>
 
 							</ul>
 						</li>
@@ -1452,9 +1455,10 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="UserTicketList.aspx">Ticket</a></li>
-								<li><a href="AddDepartment.aspx">Ticket Details</a></li>
-							</ul>
+								<li><a asp-controller="UserTicket" asp-action="Index">Ticket</a></li>
+								<li><a asp-controller="RaiseTicket" asp-action="Raise">Raise Ticket</a></li>
+								<li><a asp-controller="UserTicketDetails" asp-action="Details">Ticket Details</a></li>
+ 							</ul>
 						</li>
 
 						<!-- Logout Button -->

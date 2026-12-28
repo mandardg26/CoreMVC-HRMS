@@ -1,0 +1,45 @@
+﻿@model List<PulseHrms.Models.EventListRow>
+@{
+    ViewData["Title"] = "Event List";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="page-wrapper">
+    <div class="content">
+        <div class="card">
+            <div class="card-header"><h4>Events Details</h4></div>
+            <div class="card-body table-responsive">
+                @if (Model.Count == 0)
+                {
+                    <p>No events found.</p>
+                }
+                else
+                {
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr><th>ID</th><th>Title</th><th>Status</th><th>Date</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.Title</td>
+                                    <td><span class="badge @(item.Status == "Active" ? "bg-success" : "bg-secondary")">@item.Status</span></td>
+                                    <td>@item.EventDate.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        <form asp-action="DeleteEvent" asp-route-id="@item.Id" method="post"
+                                              onsubmit="return confirm('Delete this event?');">
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <partial name="_Pager" />
+                }
+            </div>
+        </div>
+    </div>
+</div>

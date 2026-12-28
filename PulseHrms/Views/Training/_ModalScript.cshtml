@@ -1,0 +1,12 @@
+﻿<script>
+    document.querySelector('.modal').addEventListener('show.bs.modal', function(e) {
+        var data = e.relatedTarget.dataset;
+        var form = this.querySelector('form');
+        form.reset();
+        for (var el of form.elements) {
+            if (!el.name || el.type === 'file' || el.name.startsWith('__')) continue;
+            var fallback = el.type === 'hidden' ? '0' : el.name === 'Status' ? 'Active' : '';
+            el.value = data[el.name.toLowerCase()] || fallback;
+        }
+    });
+</script>

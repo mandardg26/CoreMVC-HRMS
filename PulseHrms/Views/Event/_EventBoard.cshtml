@@ -1,0 +1,249 @@
+﻿@model List<PulseHrms.Models.EventItem>
+
+@Html.AntiForgeryToken()
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@@5.10.1/main.min.css" rel="stylesheet" />
+
+<style>
+    .event-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .calendar-box {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        min-height: 650px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+
+    .right-panel {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+    }
+
+    .btn-add-event {
+        width: 100%;
+        padding: 17px;
+        background: #f26522;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+
+        .btn-add-event:hover {
+            background: #df5313;
+        }
+
+    .event-heading {
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 18px;
+    }
+
+    .event-item {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        padding: 18px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.06);
+    }
+
+        .event-item h4 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 10px;
+        }
+
+    .event-date {
+        color: #299da4;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .event-empty {
+        text-align: center;
+        color: #888;
+        padding: 25px;
+    }
+
+    @@media(max-width: 900px) {
+        .event-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content">
+        <div class="event-layout">
+
+            <div class="calendar-box">
+                <h3 class="event-heading">Event Calendar</h3>
+                <div id="calendar"></div>
+            </div>
+
+            <div class="right-panel">
+                @if (Context.Session.GetString("Admin") != null)
+                {
+                    <button type="button" class="btn-add-event"
+                            data-bs-toggle="modal" data-bs-target="#addEventModal">
+                        + Add New Event
+                    </button>
+                }
+
+                @if (Model.Count == 0)
+                {
+                    <div class="event-empty">No events found.</div>
+                }
+
+                @foreach (var item in Model)
+                {
+                    <div class="event-item">
+                        <h4>@item.Title</h4>
+                        <p class="event-date">@item.Date.ToString("dd MMM yyyy")</p>
+                    </div>
+                }
+
+                <partial name="_Pager" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addEventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Event</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Event Title</label>
+                <input type="text" id="eventTitle" class="form-control mb-3" maxlength="200" placeholder="Enter event title" />
+
+                <label class="form-label">Event Date</label>
+                <input type="date" id="eventDate" class="form-control mb-3" />
+
+                <label class="form-label">Event Type</label>
+                <select id="eventType" class="form-control mb-3">
+                    <option value="">Select Event Type</option>
+                </select>
+
+                <button type="button" id="savemod" class="btn btn-primary w-100">Add Event</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@@5.10.1/main.min.js"></script>
+
+<script>
+    (function() {
+        var baseUrl = '@Url.Content("~/Event")';
+        var token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        function callServer(method, data) {
+            var options = data ? {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': token
+                },
+                body: JSON.stringify(data)
+            } : {};
+
+            return fetch(baseUrl + '/' + method, options).then(function(response) {
+                if (!response.ok) {
+                    throw new Error('Request failed: ' + response.status);
+                }
+                return response.json();
+            });
+        }
+
+        var calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+            initialView: 'dayGridMonth',
+            height: 600,
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: []
+        });
+        calendar.render();
+
+        function loadCalendarEvents() {
+            callServer('GetEvents')
+                .then(function(events) {
+                    calendar.removeAllEvents();
+                    events.forEach(function(event) {
+                        calendar.addEvent({
+                            title: event.title,
+                            start: event.date.substring(0, 10),
+                            allDay: true,
+                            backgroundColor: event.color || '#f26522'
+                        });
+                    });
+                })
+                .catch(function(error) {
+                    console.error(error);
+                    alert('Unable to load calendar events.');
+                });
+        }
+
+        function loadEventTypes() {
+            callServer('GetEventTypes')
+                .then(function(types) {
+                    var select = document.getElementById('eventType');
+                    select.innerHTML = '<option value="">Select Event Type</option>';
+                    types.forEach(function(type) {
+                        select.add(new Option(type.name, type.id));
+                    });
+                })
+                .catch(function(error) {
+                    console.error(error);
+                    alert('Unable to load event types.');
+                });
+        }
+
+        document.getElementById('savemod').addEventListener('click', function() {
+            var title = document.getElementById('eventTitle').value.trim();
+            var date = document.getElementById('eventDate').value;
+            var type = document.getElementById('eventType').value;
+
+            if (!title || !date || !type) {
+                alert('Please fill all fields.');
+                return;
+            }
+
+            callServer('AddEvent', { title: title, date: date, typeId: parseInt(type, 10) })
+                .then(function(result) {
+                    if (result.message !== 'OK') {
+                        alert(result.message);
+                        return;
+                    }
+                    alert('Event added successfully.');
+                    location.reload();
+                })
+                .catch(function(error) {
+                    console.error(error);
+                    alert('Unable to add event. Please check the server.');
+                });
+        });
+
+        loadEventTypes();
+        loadCalendarEvents();
+    })();
+</script>

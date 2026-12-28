@@ -1,0 +1,16 @@
+﻿@if ((int)ViewBag.TotalPages > 1)
+{
+    <div class="text-center">
+        @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+        {
+            if (i == (int)ViewBag.Page)
+            {
+                <span class="btn btn-sm btn-primary m-1">@i</span>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-outline-secondary m-1" href="?page=@i">@i</a>
+            }
+        }
+    </div>
+}

@@ -1,0 +1,45 @@
+﻿@model PulseHrms.Models.TrainingModel
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var trainers = (List<PulseHrms.Models.LookupItem>)ViewBag.Trainers;
+    var types = (List<PulseHrms.Models.LookupItem>)ViewBag.Types;
+    var employees = (List<PulseHrms.Models.LookupItem>)ViewBag.Employees;
+}
+
+<div class="page-wrapper"><div class="content">
+    <h2>@(Model.TrainingId == 0 ? "Add" : "Edit") Training</h2>
+    <div class="text-danger mb-2">@TempData["Message"]</div>
+
+    <form asp-action="AddTraining" method="post" class="col-md-6">
+        <input type="hidden" asp-for="TrainingId" />
+
+        <label>Trainer</label>
+        <select asp-for="TrainerId" asp-items='new SelectList(trainers, "Id", "Name")' class="form-control mb-2">
+            <option value="0">Select</option>
+        </select>
+
+        <label>Training Type</label>
+        <select asp-for="TrainingTypeId" asp-items='new SelectList(types, "Id", "Name")' class="form-control mb-2">
+            <option value="0">Select</option>
+        </select>
+
+        <label>Employee</label>
+        <select asp-for="UserId" asp-items='new SelectList(employees, "Id", "Name")' class="form-control mb-2">
+            <option value="0">Select</option>
+        </select>
+
+        <label>Cost</label>
+        <input asp-for="TrainingCost" type="number" step="0.01" min="0" class="form-control mb-2" />
+        <label>Start Date</label>
+        <input asp-for="StartDate" type="date" class="form-control mb-2" />
+        <label>End Date</label>
+        <input asp-for="EndDate" type="date" class="form-control mb-2" />
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control mb-2"></textarea>
+        <label>Status</label>
+        <select asp-for="Status" class="form-control mb-3"><option>Active</option><option>Inactive</option></select>
+
+        <button class="btn btn-primary">Save</button>
+        <a asp-action="TrainingList" class="btn btn-light">Cancel</a>
+    </form>
+</div></div>

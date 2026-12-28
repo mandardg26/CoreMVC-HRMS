@@ -1,0 +1,68 @@
+﻿@model List<PulseHrms.Models.TrainerModel>
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="page-wrapper">
+    <div class="content">
+        <h2>Trainers</h2>
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#trainerModal">Add Trainer</button>
+        <div class="text-danger mb-2">@TempData["Message"]</div>
+
+        <table class="table">
+            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Description</th><th>Status</th><th>Action</th></tr>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.TrainerId</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(x.ProfilePicture))
+                        {
+                            <img src="@x.ProfilePicture" width="40" height="40" class="rounded-circle me-2" />
+                        }
+                        @x.FullName
+                    </td>
+                    <td>@x.Phone</td>
+                    <td>@x.Email</td>
+                    <td>@x.Description</td>
+                    <td>@x.Status</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#trainerModal"
+                                data-trainerid="@x.TrainerId" data-firstname="@x.FirstName" data-lastname="@x.LastName"
+                                data-role="@x.Role" data-email="@x.Email" data-phone="@x.Phone"
+                                data-description="@x.Description" data-status="@x.Status">
+                            Edit
+                        </button>
+                        <form asp-action="DeleteTrainer" asp-route-id="@x.TrainerId" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this trainer?');">
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="trainerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SaveTrainer" method="post" enctype="multipart/form-data" class="modal-body">
+                <h4>Trainer</h4>
+                <input type="hidden" name="TrainerId" />
+                <input name="FirstName" class="form-control mb-2" placeholder="First name" required />
+                <input name="LastName" class="form-control mb-2" placeholder="Last name" />
+                <input name="Role" class="form-control mb-2" placeholder="Role" />
+                <input name="Email" type="email" class="form-control mb-2" placeholder="Email" required />
+                <input name="Phone" class="form-control mb-2" placeholder="Phone" pattern="\d{7,15}" />
+                <textarea name="Description" class="form-control mb-2" placeholder="Description"></textarea>
+                <select name="Status" class="form-control mb-2"><option>Active</option><option>Inactive</option></select>
+                <label>Profile Photo</label>
+                <input type="file" name="photo" accept=".jpg,.jpeg,.png" class="form-control mb-3" />
+                <button class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<partial name="~/Views/Training/_ModalScript.cshtml" />

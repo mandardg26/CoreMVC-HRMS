@@ -1,18 +1,30 @@
 using PulseHrms.Services;
+using PulseHrms.Services.Interface;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-
-
 builder.Services.AddScoped<Service>();
+
+// Event module
+builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<IEventTypeService, EventTypeService>();
+// Training module
+builder.Services.AddScoped<ITrainerService, TrainerService>();
+builder.Services.AddScoped<ITrainingTypeService, TrainingTypeService>();
+builder.Services.AddScoped<ITrainingService, TrainingService>();
+
+// Ticket module (new line)
+builder.Services.AddScoped<ITicketService, TicketService>();
+
+builder.Services.AddScoped<IEmployeeTicketService, EmployeeTicketService>();
+
 
 // Configure Session
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
-
 
 var app = builder.Build();
 
@@ -29,7 +41,6 @@ app.UseRouting();
 
 app.UseSession();
 
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -38,6 +49,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Auth}/{action=AuthLogin}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

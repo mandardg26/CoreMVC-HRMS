@@ -1,0 +1,53 @@
+﻿@model List<PulseHrms.Models.TrainingTypeModel>
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="page-wrapper">
+    <div class="content">
+        <h2>Training Type</h2>
+        <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#typeModal">Add Training Type</button>
+        <div class="text-danger mb-2">@TempData["Message"]</div>
+
+        <table class="table">
+            <tr><th>ID</th><th>Type</th><th>Description</th><th>Status</th><th>Action</th></tr>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.TrainingTypeId</td>
+                    <td>@x.TrainingTypeName</td>
+                    <td>@x.Description</td>
+                    <td>@x.Status</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#typeModal"
+                                data-trainingtypeid="@x.TrainingTypeId" data-trainingtypename="@x.TrainingTypeName"
+                                data-description="@x.Description" data-status="@x.Status">
+                            Edit
+                        </button>
+                        <form asp-action="DeleteType" asp-route-id="@x.TrainingTypeId" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this type?');">
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="typeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SaveType" method="post" class="modal-body">
+                <h4>Training Type</h4>
+                <input type="hidden" name="TrainingTypeId" />
+                <input name="TrainingTypeName" class="form-control mb-2" placeholder="Training type" required />
+                <textarea name="Description" class="form-control mb-2" placeholder="Description"></textarea>
+                <select name="Status" class="form-control mb-3"><option>Active</option><option>Inactive</option></select>
+                <button class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<partial name="~/Views/Training/_ModalScript.cshtml" />

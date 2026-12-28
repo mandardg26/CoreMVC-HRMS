@@ -1,0 +1,233 @@
+﻿@model List<PulseHrms.Models.TicketModel>
+@{
+    ViewData["Title"] = "Tickets";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var categories = (List<PulseHrms.Models.TicketOption>)ViewBag.Categories;
+    var users = (List<PulseHrms.Models.TicketOption>)ViewBag.Users;
+
+    var cards = new[] {
+        ("Total Tickets", "Overview", "ti-folder-open", "warning", Model.Count),
+        ("In Progress Tickets", "In Progress", "ti-folder", "info", Model.Count(x => x.Status == "In Progress")),
+        ("High Priority Tickets", "High Priority", "ti-alert-circle", "danger", Model.Count(x => x.Priority == "High")),
+        ("Low Priority Tickets", "Low Priority", "ti-folder-check", "success", Model.Count(x => x.Priority == "Low"))
+    };
+}
+
+<style>
+    .summary-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed currentColor;
+        font-size: 24px;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h2 class="mb-1">Tickets</h2>
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">Admin</li>
+                <li class="breadcrumb-item active">Tickets</li>
+            </ol>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <div class="border rounded p-1 bg-white">
+                <button type="button" class="btn btn-sm btn-primary" id="listBtn" onclick="setView(false)"><i class="ti ti-list"></i></button>
+                <button type="button" class="btn btn-sm" id="gridBtn" onclick="setView(true)"><i class="ti ti-layout-grid"></i></button>
+            </div>
+            <div class="dropdown">
+                <button type="button" class="btn btn-white border dropdown-toggle" data-bs-toggle="dropdown">Export</button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><button type="button" class="dropdown-item" onclick="window.print()">Export as PDF</button></li>
+                    <li><a class="dropdown-item" asp-action="ExportExcel">Export as Excel</a></li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                <i class="ti ti-circle-plus me-1"></i>Add Category
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal">
+                <i class="ti ti-circle-plus me-1"></i>Add New Ticket
+            </button>
+        </div>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    <div class="row">
+        @foreach (var (title, badge, icon, color, count) in cards)
+        {
+            <div class="col-xl-3 col-md-6 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="summary-icon text-@color"><i class="ti @icon"></i></div>
+                            <div><span class="badge bg-light text-dark">@badge</span></div>
+                        </div>
+                        <p class="mt-3 mb-1">@title</p>
+                        <h3 class="mb-0">@count</h3>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <h5 class="mb-0">Ticket List</h5>
+            <div class="d-flex flex-wrap gap-2">
+                <select id="priority" class="form-select w-auto">
+                    <option value="">All Priority</option>
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+                <select id="status" class="form-select w-auto">
+                    <option value="">All Status</option>
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>Hold</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+                </select>
+                <select id="sort" class="form-select w-auto">
+                    <option value="new">Newest First</option>
+                    <option value="old">Oldest First</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-9 col-md-8">
+            <div class="row">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var t = Model[i];
+                    var color = t.Priority == "High" ? "bg-danger" : t.Priority == "Medium" ? "bg-warning" : "bg-success";
+
+                    <div class="col-12 ticket" data-priority="@t.Priority" data-status="@t.Status" data-index="@i">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="text-info mb-0">@t.EventCategory</h5>
+                                <span class="badge @color">@t.Priority</span>
+                            </div>
+                            <div class="card-body">
+                                <span class="badge bg-info rounded-pill mb-2">Ticket ID: @t.TicketId</span>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h5 class="mb-0">
+                                        <a asp-controller="TicketDetails" asp-action="Details" asp-route-id="@t.TicketId">@t.TicketTitle</a>
+                                    </h5>
+                                    <span class="badge border text-dark">@t.Status</span>
+                                </div>
+                                <div class="d-flex justify-content-between flex-wrap mt-3">
+                                    <span>Assigned to: @t.AssignedToName</span>
+                                    <span>Assigned by: @t.AssignedByName</span>
+                                    <span>@t.CreatedAt.ToString("dd-MMM-yyyy hh:mm tt")</span>
+                                </div>
+                                <p class="text-muted mt-2 mb-0">@t.TicketDescription</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (Model.Count == 0)
+            {
+                <p class="text-muted">No tickets found.</p>
+            }
+        </div>
+
+        <div class="col-xl-3 col-md-4">
+            <div class="card">
+                <div class="card-header"><h5 class="mb-0">Categories</h5></div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var c in categories)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            @c.Name <span class="badge bg-dark rounded-circle">@c.TicketCount</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ticketModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Ticket" asp-action="AddTicket" method="post" class="modal-body">
+                <h4>Create Ticket</h4>
+                <input name="TicketTitle" class="form-control mb-2" placeholder="Ticket title" maxlength="200" required />
+                <select name="EventCategory" class="form-select mb-2" required>
+                    <option value="">Select Category</option>
+                    @foreach (var c in categories)
+                    {
+                        <option>@c.Name</option>
+                    }
+                </select>
+                <input name="Subject" class="form-control mb-2" placeholder="Subject" maxlength="200" required />
+                <select name="AssignedTo" class="form-select mb-2" required>
+                    <option value="">Select User</option>
+                    @foreach (var u in users)
+                    {
+                        <option value="@u.Id">@u.Name</option>
+                    }
+                </select>
+                <select name="Priority" class="form-select mb-2"><option>Low</option><option>Medium</option><option>High</option></select>
+                <select name="Status" class="form-select mb-2"><option>Open</option><option>In Progress</option><option>Hold</option><option>Closed</option></select>
+                <textarea name="TicketDescription" class="form-control mb-3" placeholder="Description"></textarea>
+                <button class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="TicketCategory" asp-action="AddCategory" method="post" class="modal-body">
+                <h4>Create Category</h4>
+                <input name="categoryName" class="form-control mb-3" placeholder="Category name" maxlength="200" required />
+                <button class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setView(grid) {
+        document.querySelectorAll('.ticket').forEach(function(t) {
+            t.classList.toggle('col-12', !grid);
+            t.classList.toggle('col-xl-4', grid);
+            t.classList.toggle('col-lg-6', grid);
+        });
+        document.getElementById('listBtn').classList.toggle('btn-primary', !grid);
+        document.getElementById('gridBtn').classList.toggle('btn-primary', grid);
+    }
+
+    function applyFilters() {
+        var priority = document.getElementById('priority').value;
+        var status = document.getElementById('status').value;
+        var oldest = document.getElementById('sort').value === 'old';
+
+        document.querySelectorAll('.ticket').forEach(function(t) {
+            var show = (!priority || t.dataset.priority === priority) &&
+                (!status || t.dataset.status === status);
+            t.classList.toggle('d-none', !show);
+            t.style.order = oldest ? -t.dataset.index : t.dataset.index;
+        });
+    }
+
+    ['priority', 'status', 'sort'].forEach(function(id) {
+        document.getElementById(id).addEventListener('change', applyFilters);
+    });
+</script>

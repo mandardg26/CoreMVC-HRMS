@@ -1,0 +1,87 @@
+﻿@model List<PulseHrms.Models.EmployeeTicketModel>
+@{
+    ViewData["Title"] = "My Tickets";
+    Layout = Context.Session.GetString("Manager") != null
+        ? "~/Views/Shared/ManagerLayout.cshtml" : "~/Views/Shared/EmployeeLayout.cshtml";
+
+    var cards = new[] {
+        ("Total Tickets", Model.Count, "primary"),
+        ("In Progress", Model.Count(x => x.Status == "In Progress"), "info"),
+        ("High Priority", Model.Count(x => x.Priority == "High"), "danger"),
+        ("Low Priority", Model.Count(x => x.Priority == "Low"), "success")
+    };
+}
+
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <h3>My Tickets</h3>
+    <div>
+        <button type="button" class="btn btn-light border" onclick="setView(true)">List</button>
+        <button type="button" class="btn btn-light border" onclick="setView(false)">Cards</button>
+        <a asp-controller="RaiseTicket" asp-action="Raise" class="btn btn-primary">Raise New Ticket</a>
+    </div>
+</div>
+
+<div class="text-success fw-bold mb-2">@TempData["Message"]</div>
+
+<div class="row">
+    @foreach (var (title, count, color) in cards)
+    {
+        <div class="col-xl-3 col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="text-@color">@title</h6>
+                    <h3>@count</h3>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No tickets found.</p>
+}
+
+<div id="cardView">
+    @foreach (var t in Model)
+    {
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <strong>TKT-@t.TicketId - @t.Subject</strong>
+                <span class="badge bg-warning">@t.Priority</span>
+            </div>
+            <div class="card-body">
+                <span class="badge bg-secondary">@t.Status</span>
+                <p class="mt-2">Created: @t.CreatedAt.ToString("dd-MM-yyyy hh:mm tt")</p>
+                <p>@t.TicketDescription</p>
+                <a asp-controller="UserTicketDetails" asp-action="Details" asp-route-id="@t.TicketId" class="btn btn-sm btn-primary">Open</a>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="listView" class="card d-none">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered">
+            <tr><th>Ticket No</th><th>Subject</th><th>Priority</th><th>Status</th><th>Created</th><th>Action</th></tr>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>TKT-@t.TicketId</td>
+                    <td>@t.Subject</td>
+                    <td>@t.Priority</td>
+                    <td>@t.Status</td>
+                    <td>@t.CreatedAt.ToString("dd-MM-yyyy")</td>
+                    <td><a asp-controller="UserTicketDetails" asp-action="Details" asp-route-id="@t.TicketId" class="btn btn-sm btn-primary">Open</a></td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+
+<script>
+    function setView(list) {
+        document.getElementById('listView').classList.toggle('d-none', !list);
+        document.getElementById('cardView').classList.toggle('d-none', list);
+    }
+</script>

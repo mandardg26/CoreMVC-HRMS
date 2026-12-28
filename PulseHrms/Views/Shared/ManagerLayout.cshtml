@@ -1593,11 +1593,11 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li>
-									<a href="<%= ResolveUrl(" ~ /Controller/ManagerTicketList.aspx") %>
-										">Employee Tickets
-									</a>
-								</li>
+								
+									<li><a asp-controller="UserTicket" asp-action="Index">Ticket</a></li>
+									<li><a asp-controller="RaiseTicket" asp-action="Raise">Raise Ticket</a></li>
+									<li><a asp-controller="UserTicketDetails" asp-action="Details">Ticket Details</a></li>
+								
 							</ul>
 						</li>
 

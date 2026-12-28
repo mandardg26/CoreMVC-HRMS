@@ -1,0 +1,71 @@
+﻿@model List<PulseHrms.Models.EventTypeRow>
+@{
+    ViewData["Title"] = "Holidays";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    .color-box {
+        display: inline-block;
+        width: 38px;
+        height: 38px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content">
+        <h2 class="mb-1">Holidays</h2>
+        <p>Event / Holidays List</p>
+        <span class="d-block mb-3 text-danger">@TempData["Message"]</span>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <form asp-action="AddType" method="post" class="card">
+                    <div class="card-header"><h4>Add Event Type</h4></div>
+                    <div class="card-body">
+                        <label class="form-label">Event Type Name</label>
+                        <input type="text" name="name" class="form-control mb-3" maxlength="50" required />
+
+                        <label class="form-label d-block">Color</label>
+                        <input type="color" name="color" value="#563d7c" class="form-control form-control-color" />
+                        <small class="d-block text-muted mb-3">Choose a color for this event type</small>
+
+                        <button type="submit" class="btn btn-primary">+ Add Event Type</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header"><h4>Existing Event Types</h4></div>
+                    <div class="card-body table-responsive">
+                        <table class="table">
+                            <thead class="thead-light">
+                                <tr><th>Name</th><th>Color</th><th>Sample</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td>@item.Color</td>
+                                        <td><span class="color-box" style="background:@item.Color"></span></td>
+                                        <td>
+                                            <form asp-action="DeleteType" asp-route-id="@item.Id" method="post"
+                                                  onsubmit="return confirm('Delete this event type?');">
+                                                <button type="submit" class="btn btn-link p-0" title="Delete">
+                                                    <i class="ti ti-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

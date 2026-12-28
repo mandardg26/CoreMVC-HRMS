@@ -1,0 +1,47 @@
+﻿@model List<PulseHrms.Models.TrainingModel>
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    string Photo(string? path) => string.IsNullOrEmpty(path)
+        ? "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+        : Url.Content("~/" + path.TrimStart('~', '/'));
+}
+
+<div class="page-wrapper">
+    <div class="content">
+        <h2>Training List</h2>
+        <a asp-action="AddTraining" class="btn btn-primary mb-3">Add Training</a>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <tr><th>ID</th><th>Trainer</th><th>Type</th><th>Employee</th><th>Cost</th><th>Description</th><th>Status</th><th>Start</th><th>End</th><th>Action</th></tr>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@x.TrainingId</td>
+                        <td class="text-nowrap">
+                            <img src="@Photo(x.TrainerPicture)" width="40" height="40" class="rounded-circle me-2" />
+                            @x.TrainerName
+                        </td>
+                        <td>@x.TrainingTypeName</td>
+                        <td class="text-nowrap">
+                            <img src="@Photo(x.EmployeePicture)" width="40" height="40" class="rounded-circle me-2" />
+                            @x.EmployeeName
+                        </td>
+                        <td>@x.TrainingCost</td>
+                        <td>@x.Description</td>
+                        <td>@x.Status</td>
+                        <td>@x.StartDate.ToString("yyyy-MM-dd")</td>
+                        <td>@x.EndDate.ToString("yyyy-MM-dd")</td>
+                        <td class="text-nowrap">
+                            <a asp-action="AddTraining" asp-route-id="@x.TrainingId" class="btn btn-sm btn-warning">Edit</a>
+                            <form asp-action="DeleteTraining" asp-route-id="@x.TrainingId" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this training?');">
+                                <button class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div></div>

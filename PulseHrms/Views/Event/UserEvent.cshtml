@@ -1,0 +1,9 @@
+﻿@model List<PulseHrms.Models.EventItem>
+@{
+    ViewData["Title"] = "Events";
+    Layout = Context.Session.GetString("Manager") != null
+        ? "~/Views/Shared/ManagerLayout.cshtml"
+        : "~/Views/Shared/EmployeeLayout.cshtml";
+}
+
+<partial name="_EventBoard" model="Model" />

@@ -6,7 +6,7 @@
 	Layout = null;
 }
 	
-}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -40,6 +40,17 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
 	<script src="~/assets/js/theme-script.js"></script>
+	<style>
+			.page-wrapper .page-wrapper {
+				margin: 0 !important;
+				padding: 0 !important;
+				min-height: auto !important;
+			}
+
+				.page-wrapper .page-wrapper > .content {
+					padding: 0 !important;
+				}
+	</style>
 </head>
 
 <body>
@@ -1368,18 +1379,17 @@
 						</li>
 						<!-- Events -->
 						<li class="submenu">
-							<a href="#">
-								<i class="ti ti-calendar-event"></i>
-								<span>Events</span>
-								<span class="menu-arrow"></span>
-							</a>
-							<ul>
-								<li><a href="EventAdd.aspx">Add Event</a></li>
-								<li><a href="AddMasterEvent.aspx">Add Master Event</a></li>
-								<li><a href="EventAdd.aspx">Event List</a></li>
-
-							</ul>
-						</li>
+	                   <a href="javascript:void(0);">
+		                   <i class="ti ti-calendar-event"></i>
+		               <span>Events</span>
+		               <span class="menu-arrow"></span>
+	                       </a>
+	                      <ul>
+		                <li><a asp-controller="Event" asp-action="EventAdd">Add Event</a></li>
+		                <li><a asp-controller="Event" asp-action="AddMasterEvent">Add Master Event</a></li>
+		                   <li><a asp-controller="Event" asp-action="EventList">Event List</a></li>
+	                     </ul>
+                          </li>
 						<!-- Training -->
 						<li class="submenu">
 							<a href="#">
@@ -1389,9 +1399,10 @@
 							</a>
 
 							<ul>
-								<li><a href="TrainingList.aspx">Training List</a></li>
-								<li><a href="Trainers.aspx">Trainers</a></li>
-								<li><a href="TrainingType.aspx">Training Type</a></li>
+								<li><a asp-controller="Training" asp-action="TrainingList">Training List</a></li>
+								<li><a asp-controller="Trainer" asp-action="Trainers">Trainers</a></li>
+								<li><a asp-controller="TrainingType" asp-action="TrainingType">Training Type</a></li>
+
 
 							</ul>
 						</li>
@@ -1603,8 +1614,8 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="~/Controller/TicketList.aspx">Ticket</a></li>
-								<li><a href="~/Controller/TicketList.aspx">Ticket Details</a></li>
+								<li><a asp-controller="Ticket" asp-action="Index">Ticket</a></li>
+								<li><a asp-controller="TicketDetails" asp-action="Details">Ticket Details</a></li>
 							</ul>
 						</li>
 
