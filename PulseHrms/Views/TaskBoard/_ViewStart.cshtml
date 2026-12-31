@@ -1,0 +1,14 @@
+@{
+    if (Context.Session.GetString("Manager") != null)
+    {
+        Layout = "~/Views/Shared/ManagerLayout.cshtml";
+    }
+    else if (Context.Session.GetString("Usession") != null)
+    {
+        Layout = "~/Views/Shared/EmployeeLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/AdminLayout.cshtml";
+    }
+}

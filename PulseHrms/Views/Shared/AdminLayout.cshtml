@@ -5,8 +5,6 @@
 @{
 	Layout = null;
 }
-	
-}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -309,9 +307,9 @@
 														<span class="menu-arrow"></span>
 													</a>
 													<ul>
-														<li><a href="projects-grid.html">Projects</a></li>
-														<li><a href="tasks.html">Tasks</a></li>
-														<li><a href="task-board.html">Task Board</a></li>
+														<li><a asp-controller="ProjectN" asp-action="ProjectGrid">Projects</a></li>
+														<li><a asp-controller="Task" asp-action="Index">Tasks</a></li>
+														<li><a asp-controller="TaskBoard" asp-action="Index">Task Board</a></li>
 													</ul>
 												</li>
 												<li class="submenu">
@@ -483,8 +481,8 @@
 														<li><a href="expenses-report.html">Expense Report</a></li>
 														<li><a href="invoice-report.html">Invoice Report</a></li>
 														<li><a href="payment-report.html">Payment Report</a></li>
-														<li><a href="project-report.html">Project Report</a></li>
-														<li><a href="task-report.html">Task Report</a></li>
+														<li><a asp-controller="ProjectN" asp-action="ProjectReport">Project Report</a></li>
+														<li><a asp-controller="ProjectN" asp-action="TaskReport">Task Report</a></li>
 														<li><a href="user-report.html">User Report</a></li>
 														<li><a href="employee-report.html">Employee Report</a></li>
 														<li><a href="payslip-report.html">Payslip Report</a></li>
@@ -1500,9 +1498,9 @@
 								<span class="menu-arrow"></span>
 							</a>
 							<ul>
-								<li><a href="Projects.aspx">Project </a></li>
-								<li><a href="tasks.aspx">Task</a></li>
-								<li><a href="task-board.aspx">TaskBoard </a></li>
+								<li><a asp-controller="ProjectN" asp-action="ProjectGrid">Project </a></li>
+								<li><a asp-controller="Task" asp-action="Index">Task</a></li>
+								<li><a asp-controller="TaskBoard" asp-action="Index">TaskBoard </a></li>
 
 
 							</ul>
@@ -1520,8 +1518,8 @@
 								<li><a href="AttendanceReport.aspx">Attendance Report</a></li>
 								<li><a href="LeaveReport.aspx">Leave Report </a></li>
 								<li><a href="PayslipReport.aspx">PaySlip Report </a></li>
-								<li><a href="ProjectReport.aspx">Project Report</a></li>
-								<li><a href="TaskReport.aspx">Task Report </a></li>
+								<li><a asp-controller="ProjectN" asp-action="ProjectReport">Project Report</a></li>
+								<li><a asp-controller="ProjectN" asp-action="TaskReport">Task Report </a></li>
 								<li><a href="DailyReport.aspx">Daily Report</a></li>
 
 							</ul>

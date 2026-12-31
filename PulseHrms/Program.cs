@@ -8,6 +8,7 @@ builder.Services.AddControllersWithViews();
 
 
 builder.Services.AddScoped<Service>();
+builder.Services.AddScoped<ProjectService>();
 
 // Configure Session
 builder.Services.AddDistributedMemoryCache();

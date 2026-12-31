@@ -51,6 +51,8 @@ namespace PulseHrms.Models
 
         public string RoleName { get; set; }
 
+        public string FullName => $"{FirstName} {LastName}".Trim();
+
 
 
 
