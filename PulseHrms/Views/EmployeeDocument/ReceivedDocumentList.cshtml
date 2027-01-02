@@ -1,0 +1,85 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+    Layout = "~/Views/Shared/EmployeeLayout.cshtml";
+
+    ViewData["Title"] = "Received Document List";
+}
+
+<h2>Received Document List</h2>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Employee" asp-action="EmployeeDash">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">Employee</li>
+        <li class="breadcrumb-item active">Received Document List</li>
+    </ol>
+</nav>
+
+<div class="card mt-5">
+    <div class="card-header">
+        <h5>Received Document List</h5>
+    </div>
+    <div class="card-body">
+        <table class="table id=docTable">
+            <thead>
+                <tr>
+                    
+                    <th>Document ID</th>
+                    <th>Document Name</th>
+                    <th>Attachment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var d in Model)
+                {
+                    <tr>
+                   
+                        <td>@d.AdminDocId</td>
+                        <td>@d.DocName</td>
+                        <td>@d.DocFile</td>
+                        <td>
+                            <a asp-controller="EmployeeDocument" asp-action="ViewReceivedDocument" asp-route-id="@d.AdminDocId"
+                            target="_blank" title="View Document">
+                                <i class="ti ti-eye"></i>
+                            </a>
+
+
+                            <a asp-controller="EmployeeDocument" asp-action="DownloadReceivedDocument" asp-route-id="@d.AdminDocId"
+                            title="Download Document">
+                                <i class="ti ti-download"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function() {
+            $("#docTable").DataTable({
+                pageLength: 5,
+                lengthManu: [5, 10, 25, 50],
+                Order: [[0, "desc"]],
+                columnsDefs: [
+                    { targets: "_all", className: "text-center" }
+                ],
+                language: {
+                    LengthMenu: "Row Per Page _MENU_Entries";
+                }
+            })
+        })
+    </script>
+}

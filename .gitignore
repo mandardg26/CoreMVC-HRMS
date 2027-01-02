@@ -16,3 +16,6 @@ appsettings.Development.json
 
 # Temporary files
 *.log
+
+# Ignore uploaded documents
+PulseHrms/App_Data/

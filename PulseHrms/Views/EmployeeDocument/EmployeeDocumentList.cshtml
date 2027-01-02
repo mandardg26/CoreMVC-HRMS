@@ -1,0 +1,100 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/EmployeeLayout.cshtml";
+
+    ViewData["Title"] = "Uploaded Document List";
+}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Uploaded Document List</h2>
+    <a asp-controller="EmployeeDocument" asp-action="Index" class="btn btn-primary">
+        <i class="ti ti-circle-plus"></i>
+        Upload Document
+    </a>
+</div>
+
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Employee" asp-action="EmployeeDash">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">Documents</li>
+        <li class="breadcrumb-item active">Uploaded Document List</li>
+    </ol>
+</nav>
+
+<div class="card mt-5" >
+    <div class="card-header">
+        <h5>Uploaded Document List</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+        <table class="table" id="docTable">
+            <thead>
+                <tr>
+                    <th>Document ID</th>
+                    <th>Document Name </th>
+                    <th>User ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var d in Model)
+                {
+                    <tr>
+                    
+                        <td>@d.Id</td>
+                        <td>@d.FileName</td>
+                        <td>@d.UserId</td>
+                        <td>
+                            <a asp-controller="EmployeeDocument" asp-action="ViewEmployeeDocument"
+                                   asp-route-id="@d.Id" target="_blank" rel="noopener"  title="View Document">
+                                    <i class="ti ti-eye" style="font-size:15px"></i>
+                            </a>
+
+                            <a asp-controller="EmployeeDocument" asp-action="DownloadEmployeeDocument"
+                            asp-route-id="@d.Id" title="Download Document">
+                                    <i class="ti ti-download" style="font-size:15px"></i>
+                            </a>
+
+                            <form asp-controller="EmployeeDocument" asp-action="DeleteEmployeeDocument"
+                            asp-route-id="@d.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete');">
+
+                                    <button type="submit" style="border:none; background:none; padding:0;" title="delete">
+                                <i class="ti ti-trash"></i>
+                            </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                }
+                
+                
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).ready(function() {
+            $("#docTable").DataTable({
+                pageLength : 5,
+                lengthMenu : [5, 10, 25, 50],
+                Order : [[0, "desc"]],
+                columnDefs : [
+                    {targets: "_all", className: "text-center"}
+                ],
+                language: {
+                    LengthMenu : "Row Per Page _MENU_Entries"
+                }
+            })
+        })
+    </script>
+}

@@ -13,6 +13,8 @@ namespace PulseHrms.Services.Interface
         bool UpdateEmployeeDocName(EmployeeDocName e);
 
         bool DeleteEmployeeDocName(int Id);
+
+
     }
 }
 

@@ -11,6 +11,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<Service>();
 builder.Services.AddScoped<IAdminDocName, AdminDocNameService>();
 builder.Services.AddScoped<IEmployeeDocName, EmployeeDocNameService>();
+builder.Services.AddScoped<IAdminDocument, AdminDocumentService > ();
+builder.Services.AddScoped<IEmployeeDocument, EmployeeDocumentService > ();
 
 // Configure Session
 builder.Services.AddDistributedMemoryCache();

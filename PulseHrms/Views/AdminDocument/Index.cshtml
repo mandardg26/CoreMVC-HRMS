@@ -1,0 +1,105 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+
+    ViewData["Title"] = "Admin File Upload";
+}
+
+<h5>Admin FileUpload</h5>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-controller="Admin" asp-action="Dashboard">
+                <i class="ti ti-home"></i>
+            </a>
+        </li>
+        <li class="breadcrumb-item">Admin</li>
+        <li class="breadcrumb-item active">
+            Admin FileUpload
+            </li>
+    </ol>
+</nav>
+
+<div class="card mt-5">
+    <div class="card-header">
+        <h5>Admin FileUpload</h5>
+    </div>
+    <div class="card-body">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        <form asp-controller="AdminDocument" asp-action="UploadAdminDocument" method="post" enctype="multipart/form-data">
+           <div class="mb-3">
+               <label class="form-label">User</label>
+               <select name="Email" class="form-select">
+                   <option value="">Select Employee</option>
+                    @foreach(var email in ViewBag.Emails)
+                        {
+                            <option value="@email">@email</option>
+                        }
+                    </select>
+                  </div>
+
+            <div id="documentRows">
+                <div class="row mb-3 document-row">
+                    <div class="col-md-5">
+                        <select name="DocNames" class="form-select" required>
+                           <option value="">Select Document Name</option>
+                                    @foreach(var d in ViewBag.DocNames)
+                                    {
+                                        <option value="@d.DocName">
+                                            @d.DocName
+                                            </option>
+                                    }
+                                </select>
+                    
+                </div>
+
+                <div class="col-md-5">
+                    <input type="file" name="Files" class="form-control" accept=" .pdf" required/>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-primary add-row">
+                            <i class="ti ti-plus"></i>
+                        </button>
+
+                        <button type="button" class="btn remove-row">
+                            <i class="ti ti-trash"></i>
+                        </button>
+                    </div>
+               
+            </div>
+           </div>
+
+           <button type="submit" class="btn btn-primary" >Save
+
+           </button>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $("#documentRows").on("click", ".add-row", function () {
+                var newRow = $(this).closest(".document-row").clone();
+                newRow.find("select").val("");
+                newRow.find("input").val("");
+                $("#documentRows").append(newRow);
+            });
+
+            $("#documentRows").on("click", ".remove-row", function () {
+                if ($(".document-row").length > 1) {
+                    $(this).closest(".document-row").remove();
+                }
+            });
+        });
+    </script>
+}
